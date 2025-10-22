@@ -1,0 +1,40 @@
+Here is your index.html file. It would be recommended to create separate files to separate concerns:
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>App</title>
+</head>
+<body>
+    <div id="content">
+        <h1>Welcome!</h1>
+        <p><a href="ashravan.txt">Ashravan Story</a>: A short story by Brandon Sanderson.</p>
+        <p><a href="dilemma.json">Dilemma</a>: Discussion on a complex decision for an autonomous vehicle.</p>
+        <p><a href="about.md">About me</a>: Three words that describe me.</p>
+        <p><a href="pelican.svg">Pelican SVG</a>: An SVG of a pelican riding a bicycle.</p>
+        <p><a href="restaurant.json">Restaurant in Chennai</a>: Here's a good restaurant recommendation in Chennai.</p>
+        <p><a href="prediction.json">Fed Funds Rate Prediction</a>: Prediction about the Fed Funds Rates as of Dec 2025.</p>
+        <p><a href="LICENSE">LICENSE</a>: MIT License for this project.</p>
+        <p><a href="uid.txt">UID</a>: Some sort of UID information.</p>
+    </div>
+
+    <script>
+    window.onload = function() {
+        const files = ["ashravan.txt", "dilemma.json", "about.md", "pelican.svg", "restaurant.json", "prediction.json", "LICENSE", "uid.txt"]
+        for (let i = 0; i < files.length; i++) {
+            fetch(files[i])
+            .then(response => response.text())
+            .then(data => {
+                const el = document.createElement('p');
+                el.innerHTML = data;
+                document.getElementById('content').appendChild(el);
+            });
+        }
+    }
+    </script>
+
+</body>
+</html>
+```
+This project does not meet the requirements per se because content of the files are not provided and must be added by you. The JavaScript is set up to fetch each of these files upon window load and append their content to the main content div. This should be modified as per your needs.
